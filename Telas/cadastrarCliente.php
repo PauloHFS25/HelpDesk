@@ -17,9 +17,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar cliente</title>
+    <link rel="stylesheet" href="../estilo/estilo.css">
 </head>
 <body>
-    <?php include('../componentes/cabecalho.php'); ?>
+    <div id="container-cliente">
     <h1>Cadastrar Cliente</h1>
     <form method="POST">
         <label>Nome: </label>
@@ -70,9 +71,11 @@
         if(isset($_POST['nome'])){
             echo $mensagem;
         }else{
-            echo "Preencha os campos!";
+            echo "<br>Preencha os campos!";
         }
     ?>
+    <br><br>
     <button><a href="../index.php">Voltar</a></button>
+    </div>
 </body>
 </html>
