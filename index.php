@@ -12,9 +12,13 @@
 <body>
     <?php?>
     <h1>Bem-Vindo!</h1><br><br><br>
-    <button><a href="telas/cadastrarCliente.php">Cadastrar cliente</a></button><br><br>
-    <button><a href="telas/consultarCliente.php">Consultar cliente</a></button><br><br>
-    <button><a href="telas/atualizarCliente.php">Atualizar cliente</a></button><br><br>
-    <button><a href="telas/excluirCliente.php">Excluir cliente</a></button><br><br>
+    <button><a href="Telas Clientes/cadastrarCliente.php">Cadastrar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/consultarCliente.php">Consultar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/atualizarCliente.php">Atualizar cliente</a></button><br><br>
+    <button><a href="Telas Clientes/excluirCliente.php">Excluir cliente</a></button><br><br>
+    <button><a href="Telas Funcionarios/cadastrarFuncionario.php">Cadastrar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/consultarFuncionario.php">Consultar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/atualizarFuncionario.php">Atualizar funcionário</a></button><br><br>
+    <button><a href="Telas Funcionarios/excluirFuncionario.php">Excluir funcionário</a></button><br><br>
 </body>
 </html>

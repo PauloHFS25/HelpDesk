@@ -26,8 +26,8 @@
         <label>Nome: </label>
         <input type="text" id="nome" name="nome"/><br><br>
 
-        <label>CPF: </label>
-        <input type="text" id="CPF" name="CPF"/><br><br>
+        <label>CPF/CNPJ: </label>
+        <input type="text" id="CPF_CNPJ" name="CPF_CNPJ"/><br><br>
 
         <label>Telefone: </label>
         <input type="text" id="telefone" name="telefone"/><br><br>

@@ -1,12 +1,14 @@
 create database helpdesk;
  
 use helpdesk;
+
+for
  
 -- Clientes ou solicitantes que abrem os chamados
 create table cliente(
     codigo int not null primary key auto_increment,
     nome varchar(200) not null,
-    CPF bigint not null,
+    CPF_CNPJ bigint not null,
     telefone varchar(17) not null,
     email varchar(300) not null,
     senha varchar(15) not null,
