@@ -2,8 +2,17 @@ create database helpdesk;
  
 use helpdesk;
 
-for
- 
+-- Login ADM 
+create table usuarios(
+	codigo int not null primary key auto_increment,
+    nome varchar(100) not null,
+    email varchar(150) not null,
+    senha varchar(255) not null
+)engine = InnoDB;
+
+insert into usuarios (codigo, nome, email, senha)
+values('', 'adm','adm@exemplo.com','123');
+
 -- Clientes ou solicitantes que abrem os chamados
 create table cliente(
     codigo int not null primary key auto_increment,
@@ -66,7 +75,7 @@ create table interacao(
     cliente_codigo int not null,
     tecnico_codigo int not null
 )engine = InnoDB;
- 
+
 -- Relacionamento Entre Tabelas --
 alter table tecnico add constraint tecnicoDepartamento
 foreign key(departamento_codigo) references departamento(codigo);
