@@ -2,6 +2,8 @@ create database helpdesk;
  
 use helpdesk;
 
+
+
 -- Login ADM 
 create table usuarios(
 	codigo int not null primary key auto_increment,
@@ -11,7 +13,7 @@ create table usuarios(
 )engine = InnoDB;
 
 insert into usuarios (codigo, nome, email, senha)
-values('', 'adm','adm@exemplo.com','123');
+values('', 'adm','adm@gmail.com','123');
 
 -- Clientes ou solicitantes que abrem os chamados
 create table cliente(

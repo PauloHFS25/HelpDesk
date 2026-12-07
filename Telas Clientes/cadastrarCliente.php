@@ -44,28 +44,30 @@
         <label>Data de Cadastro: </label>
         <input type="date" id="data_cadastro1" name="data_cadastro1"/><br><br>
 
-        <button type="submit">Cadastrar
-            <?php
-                if(isset($_POST['nome'])){
-                    $nome          = $_POST['nome'];
-                    $CPF           = $_POST['CPF'];
-                    $telefone      = $_POST['telefone'];    
-                    $email         = $_POST['email'];
-                    $senha         = $_POST['senha'];
-                    $empresa       = $_POST['empresa'];
-                    $data_cadastro = $_POST['data_cadastro1']; 
+        <button type="submit">Cadastrar</button>
 
-                    $mensagem = $cadastrar->cadastrarcliente($conexao,
-                                                                    $nome,
-                                                                    $CPF,
-                                                                    $telefone,
-                                                                    $email,
-                                                                    $senha,
-                                                                    $empresa,
-                                                                    $data_cadastro);
-                }
-            ?>
-        </button>
+<?php
+            if (isset($_POST['nome'])) {
+        $nome          = $_POST['nome'];
+        $CPF_CNPJ      = $_POST['CPF_CNPJ'];
+        $telefone      = $_POST['telefone'];
+        $email         = $_POST['email'];
+        $senha         = $_POST['senha'];
+        $empresa       = $_POST['empresa'];
+        $data_cadastro = $_POST['data_cadastro1'];
+
+        $mensagem = $cadastrar->cadastrarCliente(
+                                $conexao,
+                                $nome,
+                                $CPF_CNPJ,
+                                $telefone,
+                                $email,
+                                $senha,
+                                $empresa,
+                                $data_cadastro
+        );
+    }
+?>
     </form>
     <?php
         if(isset($_POST['nome'])){

@@ -24,22 +24,21 @@
     <form method="POST">
         <label>Informe o código que deseja procurar</label>
         <input type="text" id="codigo" name="codigo"/>
-        <button type="submit">Consultar
-            <?php
-                if(isset($_POST['codigo'])){
-                    $mensagem = $consultar->consultarcliente($conexao,$_POST['codigo']);
-                }
-            ?>
-        </button>
+        <button type="submit">Consultar</button>
     </form>
+
     <?php
-        if(isset($_POST['codigo'])){
-            echo $mensagem;
-        }else{
-            echo "Preencha o código";
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!empty($_POST['codigo'])) {
+                $mensagem = $consultar->consultarCliente($conexao, (int) $_POST['codigo']);
+                echo $mensagem;
+            } else {
+                echo "<br>Preencha o código";
+            }
         }
     ?>
-    <Br><br>
-    <button><a href="../index.php">Voltar</a></button>
+
+    <br><br>
+    <a href="../index.php"><button type="button">Voltar</button></a>
 </body>
 </html>

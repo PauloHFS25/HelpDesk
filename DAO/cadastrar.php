@@ -5,7 +5,7 @@
     class Cadastrar{
         public function cadastrarCliente(Conexao $conexao,
                                              string $nome,
-                                             int    $CPF,
+                                             string $CPF_CNPJ,
                                              string $telefone,
                                              string $email,
                                              string $senha,
@@ -13,9 +13,9 @@
                                              string $data_cadastro)
         {
             try{
-                $conn   = $conexao->conectar();//Conectando com o BD
-                $sql    = "Insert into cliente(codigo, nome, CPF, telefone, email, senha, empresa, data_cadastro) 
-                         values('','$nome', '$CPF','$telefone','$email', '$senha', '$empresa', '$data_cadastro')";//Comando para o BD
+                $conn = $conexao->conectarCliente();//Conectando com o BD
+                $sql    = "Insert into cliente(codigo, nome, CPF_CNPJ, telefone, email, senha, empresa, data_cadastro) 
+                         values('','$nome', '$CPF_CNPJ','$telefone','$email', '$senha', '$empresa', '$data_cadastro')";//Comando para o BD
                 $result = mysqli_query($conn,$sql);//Executar 
 
                 //Avisar o usuário
@@ -27,8 +27,5 @@
                 echo "<br><br>Algo deu errado!<br><br>$erro";
             }
         }//fim do método cadastrar
-
-
-
-    }//fim da cadastrar
+    }//fim da classe
 ?>

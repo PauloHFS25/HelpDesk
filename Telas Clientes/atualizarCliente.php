@@ -5,10 +5,10 @@
     require_once('../DAO/atualizar.php');
 
     use HelpDesk\Projeto\DAO\Conexao;
-    use HelpDesk\Projeto\DAO\atualizar;
+    use HelpDesk\Projeto\DAO\Atualizar;
 
     $conexao = new Conexao();
-    $atualizar = new atualizar();
+    $atualizar = new Atualizar();
     $mensagem = "";
 ?>
 <!DOCTYPE html>
@@ -28,7 +28,7 @@
         <label>Escolha uma das opções abaixo: </label>
         <select name="campo" id="campo">
             <option value="nome">Nome</option>
-            <option value="CPF">CPF</option>
+            <option value="CPF_CNPJ">CPF/CNPJ</option>
             <option value="telefone">Telefone</option>
             <option value="email">Email</option>
             <option value="senha">Senha</option>
@@ -39,29 +39,22 @@
         <label>Novo Dado: </label>
         <input type="text" name="novoDado" id="novoDado"/><br><br>
 
-        <button>Atualizar
-            <?php 
-                if(isset($_POST['codigo'])){
-                    $codigo   = $_POST['codigo'];
-                    $campo    = $_POST['campo'];
-                    $novoDado = $_POST['novoDado'];
-
-                    $mensagem = $atualizar->atualizarcliente($conexao, 
-                                                                $codigo, 
-                                                                $campo, 
-                                                                $novoDado);
-                }
-            ?>
-        </button>
+        <button type="submit">Atualizar</button>
     </form>
-    <?php 
-        if(isset($_POST['codigo'])){
-            echo $mensagem;
-        }else{
-            echo "Preencha os campos!";
+
+    <?php
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!empty($_POST['codigo']) && isset($_POST['novoDado'])) {
+                $codigo   = (int) $_POST['codigo'];
+                $campo    = $_POST['campo'];
+                $novoDado = $_POST['novoDado'];
+
+                $mensagem = $atualizar->atualizarCliente($conexao, $codigo, $campo, $novoDado);
+                echo $mensagem;
+            } else {
+                echo "<br>Preencha o código e o novo dado.";
+            }
         }
     ?>
-    <br><br>
-    <button><a href="../index.php">Voltar</a></button>
 </body>
 </html>

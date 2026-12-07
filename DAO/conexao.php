@@ -4,7 +4,7 @@
     class Conexao{
         function conectarCliente(){
             try{
-                $conn = mysqli_connect('localhost','root','','clinica');
+                $conn = mysqli_connect('localhost','root','','helpdesk');
                 if($conn){
                     //echo "Conectado!";
                     return $conn;
